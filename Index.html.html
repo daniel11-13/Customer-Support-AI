@@ -1,0 +1,398 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+#app{background:#060810;color:#fff;font-family:'Outfit',sans-serif;min-height:900px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;position:relative}
+.amb{position:absolute;inset:0;pointer-events:none;z-index:0}
+.a1{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(120,60,255,0.08) 0%,transparent 70%);top:-100px;left:-80px}
+.a2{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,60,120,0.05) 0%,transparent 70%);bottom:-80px;right:-60px}
+.a3{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(30,180,255,0.04) 0%,transparent 70%);top:50%;left:50%}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.01) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.01) 1px,transparent 1px);background-size:44px 44px}
+
+/* TOPBAR */
+.topbar{position:relative;z-index:10;background:rgba(6,8,16,0.95);border-bottom:1px solid rgba(255,255,255,0.06);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px)}
+.tb-brand{display:flex;align-items:center;gap:11px}
+.tb-logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7C3AED,#5B21B6);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 20px rgba(124,58,237,0.35)}
+.tb-n{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.tb-n span{background:linear-gradient(90deg,#A78BFF,#FF6EC7,#60CFFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tb-d{font-size:10px;color:rgba(255,255,255,0.27);margin-top:1px}
+.tb-stats{display:flex;gap:8px}
+.tst{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:9px;padding:6px 14px;text-align:center}
+.tv{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.tv-p{color:#A78BFF}.tv-g{color:#50DC8C}.tv-a{color:#FFD080}.tv-r{color:#FF8080}
+.tl{font-size:9px;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.07em;margin-top:1px}
+.tb-right{display:flex;gap:8px;align-items:center}
+.ai-tag{background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.25);color:#A78BFF;padding:5px 12px;border-radius:20px;font-size:10.5px;font-weight:600}
+.live{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#50DC8C;font-weight:600;background:rgba(80,220,140,0.07);border:1px solid rgba(80,220,140,0.18);padding:5px 12px;border-radius:20px}
+.ld{width:6px;height:6px;background:#50DC8C;border-radius:50%;box-shadow:0 0 6px #50DC8C;animation:lp 2s infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:260px 1fr 300px;min-height:0;position:relative;z-index:2}
+
+/* LEFT — TICKET LIST */
+.left{display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.05);overflow:hidden;background:rgba(255,255,255,0.01)}
+.left-top{padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.04);flex-shrink:0}
+.lt-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lt-title{font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:0.03em}
+.new-ticket-btn{background:rgba(124,58,237,0.2);border:1px solid rgba(124,58,237,0.35);color:#A78BFF;padding:5px 11px;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.new-ticket-btn:hover{background:rgba(124,58,237,0.35);color:#fff}
+.filter-row{display:flex;gap:4px}
+.filter-pill{font-size:10px;padding:4px 9px;border-radius:12px;cursor:pointer;transition:all 0.2s;font-weight:500;border:1px solid transparent;color:rgba(255,255,255,0.35)}
+.filter-pill:hover{color:#fff}
+.filter-pill.on{background:rgba(124,58,237,0.2);border-color:rgba(124,58,237,0.35);color:#A78BFF}
+
+.ticket-scroll{flex:1;overflow-y:auto;padding:8px 12px}
+.ticket-scroll::-webkit-scrollbar{width:2px}
+.ticket-scroll::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.3);border-radius:2px}
+
+.ticket-item{padding:10px 11px;border-radius:10px;cursor:pointer;transition:all 0.2s;margin-bottom:5px;border:1px solid transparent;position:relative}
+.ticket-item:hover{background:rgba(255,255,255,0.04)}
+.ticket-item.active{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.2)}
+.ti-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+.ti-id{font-size:9.5px;color:rgba(255,255,255,0.25);font-family:monospace}
+.ti-time{font-size:9.5px;color:rgba(255,255,255,0.22)}
+.ti-subject{font-size:12px;font-weight:600;color:rgba(255,255,255,0.75);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ti-preview{font-size:10.5px;color:rgba(255,255,255,0.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.ti-bottom{display:flex;justify-content:space-between;align-items:center}
+.ti-prio{font-size:9px;padding:2px 7px;border-radius:8px;font-weight:600}
+.prio-high{background:rgba(255,80,80,0.15);color:#FF8080}
+.prio-med{background:rgba(255,180,30,0.12);color:#FFD080}
+.prio-low{background:rgba(80,220,140,0.1);color:#50DC8C}
+.ti-status{font-size:9px;padding:2px 7px;border-radius:8px;font-weight:600}
+.st-open{background:rgba(59,130,246,0.15);color:#60A8FF}
+.st-ai{background:rgba(124,58,237,0.15);color:#A78BFF}
+.st-resolved{background:rgba(80,220,140,0.1);color:#50DC8C}
+.st-escalated{background:rgba(255,80,80,0.12);color:#FF8080}
+
+/* CENTER — TICKET DETAIL */
+.center{display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,0.05);overflow:hidden}
+.ticket-header{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.01);flex-shrink:0}
+.th-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.th-subject{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:rgba(255,255,255,0.88);max-width:400px;line-height:1.3}
+.th-actions{display:flex;gap:5px;flex-shrink:0}
+.th-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:rgba(255,255,255,0.35);padding:5px 10px;border-radius:7px;font-size:10px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.th-btn:hover{color:#fff;border-color:rgba(255,255,255,0.2)}
+.th-meta{display:flex;gap:10px;flex-wrap:wrap}
+.th-tag{font-size:10px;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:4px}
+
+.thread{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.thread::-webkit-scrollbar{width:3px}
+.thread::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.2);border-radius:2px}
+
+.msg{display:flex;gap:9px;animation:fu 0.3s ease}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.agent{flex-direction:row-reverse}
+.m-av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px}
+.av-user{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08)}
+.av-ai{background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(90,30,180,0.1));border:1px solid rgba(124,58,237,0.2)}
+.av-human{background:rgba(255,180,30,0.15);border:1px solid rgba(255,180,30,0.2)}
+.m-body{max-width:82%}
+.m-role{font-size:9.5px;color:rgba(255,255,255,0.25);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.m-role .ai-chip{background:rgba(124,58,237,0.15);color:#A78BFF;padding:1px 6px;border-radius:6px;font-size:9px;font-weight:600}
+.m-bubble{padding:10px 13px;border-radius:12px;font-size:12.5px;line-height:1.72}
+.msg.customer .m-bubble{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:4px 12px 12px 12px;color:rgba(255,255,255,0.75)}
+.msg.agent .m-bubble{background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.2);border-radius:12px 4px 12px 12px;color:rgba(255,255,255,0.85)}
+
+.reply-area{padding:12px 18px;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0}
+.ra-inner{display:flex;gap:8px;align-items:flex-end;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:11px;padding:9px 12px;transition:border-color 0.2s}
+.ra-inner:focus-within{border-color:rgba(124,58,237,0.4)}
+.ra-inp{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Outfit',sans-serif;font-size:12.5px;resize:none;max-height:80px;min-height:18px}
+.ra-inp::placeholder{color:rgba(255,255,255,0.18)}
+.ra-send{width:32px;height:32px;background:linear-gradient(135deg,#7C3AED,#5B21B6);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all 0.2s;box-shadow:0 3px 12px rgba(124,58,237,0.3)}
+.ra-send:hover{transform:scale(1.07)}
+
+/* EMPTY CENTER */
+.center-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.ce-icon{font-size:40px;margin-bottom:12px}
+.ce-title{font-size:14px;font-weight:600;color:rgba(255,255,255,0.4)}
+
+/* RIGHT — AI PANEL */
+.right-panel{display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,0.01)}
+.rp-header{padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,0.04);flex-shrink:0}
+.rp-title{font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.ai-status{display:flex;align-items:center;gap:6px;font-size:11px;color:#A78BFF;font-weight:600}
+.ai-dot{width:6px;height:6px;background:#7C3AED;border-radius:50%;box-shadow:0 0 6px #7C3AED;animation:lp 1.5s infinite}
+
+.rp-scroll{flex:1;overflow-y:auto;padding:12px 14px}
+.rp-scroll::-webkit-scrollbar{width:2px}
+.rp-scroll::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.3);border-radius:2px}
+
+.ai-card{background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.15);border-radius:12px;padding:14px;margin-bottom:10px;animation:fu 0.4s ease}
+.ac-title{font-size:10px;font-weight:700;color:#A78BFF;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ac-body{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.7}
+.ac-body strong{color:rgba(255,255,255,0.8);font-weight:600}
+
+.suggested-reply{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all 0.2s}
+.suggested-reply:hover{background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.25)}
+.sr-text{font-size:11.5px;color:rgba(255,255,255,0.55);line-height:1.65;margin-bottom:8px}
+.sr-use{width:100%;background:rgba(124,58,237,0.18);border:1px solid rgba(124,58,237,0.3);color:#A78BFF;padding:6px;border-radius:7px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;text-align:center}
+.sr-use:hover{background:rgba(124,58,237,0.35);color:#fff}
+
+.resolution-btn{width:100%;background:linear-gradient(135deg,#50DC8C,#20A060);border:none;color:#fff;padding:10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s;margin-bottom:7px;box-shadow:0 3px 12px rgba(80,220,140,0.25)}
+.resolution-btn:hover{opacity:0.88;transform:translateY(-1px)}
+.escalate-btn{width:100%;background:transparent;border:1px solid rgba(255,80,80,0.25);color:rgba(255,120,120,0.7);padding:9px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.2s}
+.escalate-btn:hover{background:rgba(255,80,80,0.1);color:#FF8080;border-color:rgba(255,80,80,0.5)}
+
+.tdots{display:inline-flex;gap:4px;align-items:center}
+.tdots span{width:5px;height:5px;background:#A78BFF;border-radius:50%;animation:td 1.2s infinite;opacity:0.5}
+.tdots span:nth-child(2){animation-delay:0.2s}
+.tdots span:nth-child(3){animation-delay:0.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:0.5}30%{transform:translateY(-5px);opacity:1}}
+</style>
+
+<div id="app">
+  <div class="amb"><div class="a1"></div><div class="a2"></div><div class="a3"></div><div class="grid-bg"></div></div>
+
+  <div class="topbar">
+    <div class="tb-brand">
+      <div class="tb-logo">🎧</div>
+      <div>
+        <div class="tb-n"><span>SupportMind AI</span></div>
+        <div class="tb-d">Tier-1 support automation · Auto-resolve · Escalate intelligently</div>
+      </div>
+    </div>
+    <div class="tb-stats">
+      <div class="tst"><div class="tv tv-p" id="totalTickets">8</div><div class="tl">Total</div></div>
+      <div class="tst"><div class="tv tv-g" id="resolvedCount">3</div><div class="tl">Resolved</div></div>
+      <div class="tst"><div class="tv tv-a" id="aiHandled">5</div><div class="tl">AI Handled</div></div>
+      <div class="tst"><div class="tv tv-r" id="escalated">1</div><div class="tl">Escalated</div></div>
+    </div>
+    <div class="tb-right">
+      <div class="ai-tag">Claude API · GPT-4</div>
+      <div class="live"><div class="ld"></div>AI Active</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- LEFT: TICKET LIST -->
+    <div class="left">
+      <div class="left-top">
+        <div class="lt-row">
+          <div class="lt-title">Inbox</div>
+          <button class="new-ticket-btn" onclick="addTicket()">+ New</button>
+        </div>
+        <div class="filter-row">
+          <div class="filter-pill on" onclick="filterTix('all',this)">All</div>
+          <div class="filter-pill" onclick="filterTix('open',this)">Open</div>
+          <div class="filter-pill" onclick="filterTix('ai',this)">AI</div>
+          <div class="filter-pill" onclick="filterTix('resolved',this)">Done</div>
+        </div>
+      </div>
+      <div class="ticket-scroll" id="ticketList"></div>
+    </div>
+
+    <!-- CENTER: TICKET DETAIL -->
+    <div class="center" id="center">
+      <div class="center-empty">
+        <div class="ce-icon">🎧</div>
+        <div class="ce-title">Select a ticket to view</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: AI PANEL -->
+    <div class="right-panel">
+      <div class="rp-header">
+        <div class="rp-title">🤖 AI Assistant</div>
+        <div class="ai-status"><div class="ai-dot"></div>Analyzing ticket...</div>
+      </div>
+      <div class="rp-scroll" id="aiPanel">
+        <div style="text-align:center;padding:40px 16px;color:rgba(255,255,255,0.2);font-size:12px">Select a ticket to see AI suggestions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const tickets=[
+  {id:'TKT-001',subject:'Cannot access my account after password reset',customer:'Maria González',email:'maria@techflow.com',time:'2m ago',priority:'high',status:'open',category:'Auth',
+   thread:[
+     {role:'customer',msg:'Hi, I reset my password 30 minutes ago but I still cannot log in. It says "Invalid credentials" even with the new password. I have an urgent meeting in 1 hour and need access.'},
+     {role:'ai',msg:'Hi Maria, I understand how urgent this is. I\'ve checked your account and I can see the password reset was processed successfully. This is usually caused by cached credentials in your browser. Please try: 1) Clear your browser cache and cookies, 2) Try an incognito/private window, 3) Make sure you\'re using the new password (not the old one saved by your browser). If none of these work, reply here and I\'ll escalate immediately.'}
+   ],
+   aiAnalysis:{intent:'Account Access',sentiment:'Urgent',confidence:94,category:'Technical — Authentication',resolution:'Browser cache issue — provide cache clearing steps',suggests:['Clear browser cache and cookies','Try incognito window','Verify correct email is being used']}},
+
+  {id:'TKT-002',subject:'Billing charge I don\'t recognize on my invoice',customer:'James Park',email:'james@buildright.co',time:'15m ago',priority:'high',status:'escalated',category:'Billing',
+   thread:[
+     {role:'customer',msg:'I see a charge of $299 on my invoice dated April 10th that I don\'t recognize. I only subscribed to the Basic plan which is $49/month. Can you explain this?'},
+     {role:'ai',msg:'Hi James, I\'m looking into this right away. I can see your account is on the Basic plan ($49/month). The $299 charge appears to be a one-time setup fee for the API integration that was activated on your account on April 8th. Do you recall requesting this integration? If this was not authorized, I\'m escalating this to our billing team for immediate review and potential refund.'},
+     {role:'customer',msg:'I did not authorize any API integration! Please escalate this immediately.'},
+     {role:'human',msg:'Hi James, this is Sarah from our billing team. I\'ve reviewed your account and confirmed the charge was applied in error. A full refund of $299 will appear in 3-5 business days. I\'m so sorry for the inconvenience.'}
+   ],
+   aiAnalysis:{intent:'Billing Dispute',sentiment:'Angry',confidence:98,category:'Billing — Unauthorized Charge',resolution:'Escalated to human agent — unauthorized charge confirmed',suggests:['Issue immediate refund','Send apology email','Flag account for billing audit']}},
+
+  {id:'TKT-003',subject:'How do I export my data to CSV?',customer:'Priya Nair',email:'priya@growthlabs.io',time:'1h ago',priority:'low',status:'resolved',category:'How-to',
+   thread:[
+     {role:'customer',msg:'Hi! Quick question — how do I export my analytics data to CSV? I\'ve looked through the settings but can\'t find it.'},
+     {role:'ai',msg:'Hi Priya! Great question. To export your data to CSV: 1) Go to Dashboard → Analytics, 2) Click the "Export" button in the top-right corner, 3) Select "CSV" from the format dropdown, 4) Choose your date range, 5) Click "Download". The file will be ready in under 30 seconds. Is there anything else I can help you with? 😊'},
+     {role:'customer',msg:'Perfect, found it! Thank you so much, super helpful.'}
+   ],
+   aiAnalysis:{intent:'How-to Question',sentiment:'Positive',confidence:99,category:'Product Usage — Export',resolution:'Resolved automatically — step-by-step instructions provided',suggests:['Mark as resolved','Add to FAQ knowledge base','Send satisfaction survey']}},
+
+  {id:'TKT-004',subject:'Integration with Zapier keeps disconnecting',customer:'Carlos Mendez',email:'carlos@datastack.io',time:'3h ago',priority:'med',status:'ai',category:'Integration',
+   thread:[
+     {role:'customer',msg:'Our Zapier integration has disconnected 3 times this week. Every time we reconnect it works for a few hours then drops. This is blocking our entire workflow.'},
+     {role:'ai',msg:'Hi Carlos, I can see this is really disrupting your workflow — I\'m sorry about that. Looking at your integration logs, I can see the disconnections happen around 2-3am UTC, which suggests a token expiration issue. Our Zapier integration tokens expire every 24 hours by default. Here\'s the fix: go to Settings → Integrations → Zapier → enable "Long-lived tokens". This extends the token to 90 days. If you continue to see issues after this, let me know and I\'ll loop in our integrations engineer.'}
+   ],
+   aiAnalysis:{intent:'Integration Bug',sentiment:'Frustrated',confidence:87,category:'Technical — Third-party Integration',resolution:'Token expiration — enable long-lived tokens',suggests:['Enable long-lived tokens','Monitor for 24h','Offer integration health check call']}},
+
+  {id:'TKT-005',subject:'Feature request: dark mode for dashboard',customer:'Emma Wilson',email:'emma@euroship.nl',time:'5h ago',priority:'low',status:'resolved',category:'Feature',
+   thread:[
+     {role:'customer',msg:'Would love to see a dark mode option for the dashboard. My eyes get tired after long sessions. Is this planned?'},
+     {role:'ai',msg:'Hi Emma! Dark mode is actually on our roadmap for Q3 2026 🎉 I\'ve added your vote to the feature request tracker — we\'ll notify you by email when it launches. In the meantime, if you\'re on Chrome, the "Dark Reader" browser extension works well with our dashboard. Thanks for the feedback!'}
+   ],
+   aiAnalysis:{intent:'Feature Request',sentiment:'Positive',confidence:96,category:'Product Feedback — UI',resolution:'Logged in roadmap tracker — notified user of timeline',suggests:['Add vote to feature tracker','Send roadmap update when launched','Suggest workaround extension']}},
+];
+
+let activeTicket=null;
+let filterMode='all';
+
+function renderTickets(){
+  const el=document.getElementById('ticketList');
+  const filtered=filterMode==='all'?tickets:tickets.filter(t=>t.status===filterMode);
+  el.innerHTML=filtered.map(t=>`
+    <div class="ticket-item ${activeTicket?.id===t.id?'active':''}" onclick="openTicket('${t.id}')">
+      <div class="ti-top"><span class="ti-id">${t.id}</span><span class="ti-time">${t.time}</span></div>
+      <div class="ti-subject">${t.subject}</div>
+      <div class="ti-preview">${t.customer} · ${t.email}</div>
+      <div class="ti-bottom">
+        <span class="ti-prio prio-${t.priority}">${t.priority.toUpperCase()}</span>
+        <span class="ti-status st-${t.status}">${t.status==='ai'?'🤖 AI':t.status==='resolved'?'✅ Done':t.status==='escalated'?'🔴 Escalated':'🔵 Open'}</span>
+      </div>
+    </div>`).join('');
+}
+
+function filterTix(mode,el){
+  filterMode=mode;
+  document.querySelectorAll('.filter-pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  renderTickets();
+}
+
+function openTicket(id){
+  activeTicket=tickets.find(t=>t.id===id);
+  renderTickets();
+  renderCenter();
+  renderAI();
+}
+
+function renderCenter(){
+  const t=activeTicket;
+  const roleMap={customer:'customer',ai:'agent',human:'agent'};
+  const avMap={customer:'av-user',ai:'av-ai',human:'av-human'};
+  const nameMap={customer:t.customer,ai:'SupportMind AI',human:'Sarah (Human Agent)'};
+  const emojiMap={customer:'👤',ai:'🤖',human:'👩‍💼'};
+  const chipMap={ai:'<span class="ai-chip">AI</span>',human:'<span class="ai-chip" style="background:rgba(255,180,30,0.15);color:#FFD080">Human</span>',customer:''};
+
+  const threadHtml=t.thread.map(m=>`
+    <div class="msg ${roleMap[m.role]}">
+      <div class="m-av ${avMap[m.role]}">${emojiMap[m.role]}</div>
+      <div class="m-body">
+        <div class="m-role">${nameMap[m.role]} ${chipMap[m.role]}</div>
+        <div class="m-bubble">${m.msg}</div>
+      </div>
+    </div>`).join('');
+
+  const prioBadge=`<span class="ti-prio prio-${t.priority}">${t.priority.toUpperCase()}</span>`;
+  const statusBadge=`<span class="ti-status st-${t.status}">${t.status==='ai'?'🤖 AI Handling':t.status==='resolved'?'✅ Resolved':t.status==='escalated'?'🔴 Escalated':'🔵 Open'}</span>`;
+
+  document.getElementById('center').innerHTML=`
+    <div class="ticket-header">
+      <div class="th-top">
+        <div class="th-subject">${t.subject}</div>
+        <div class="th-actions">
+          <button class="th-btn" onclick="resolveTicket('${t.id}')">✅ Resolve</button>
+          <button class="th-btn" onclick="escalateTicket('${t.id}')">🔴 Escalate</button>
+        </div>
+      </div>
+      <div class="th-meta">
+        <span class="th-tag">🎫 ${t.id}</span>
+        <span class="th-tag">👤 ${t.customer}</span>
+        <span class="th-tag">🏷️ ${t.category}</span>
+        ${prioBadge}${statusBadge}
+      </div>
+    </div>
+    <div class="thread" id="thread">${threadHtml}</div>
+    <div class="reply-area">
+      <div class="ra-inner">
+        <textarea class="ra-inp" id="replyInp" placeholder="Type a reply or use AI suggestion..." rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendReply()}"
+          oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px'"></textarea>
+        <button class="ra-send" onclick="sendReply()">➤</button>
+      </div>
+    </div>`;
+}
+
+function renderAI(){
+  const t=activeTicket;
+  const a=t.aiAnalysis;
+  const sentColors={Positive:'#50DC8C',Urgent:'#FFD080',Angry:'#FF8080',Frustrated:'#FFB347',Positive:'#50DC8C'};
+  const sentColor=sentColors[a.sentiment]||'#A78BFF';
+
+  document.getElementById('aiPanel').innerHTML=`
+    <div class="ai-card">
+      <div class="ac-title">🧠 Analysis</div>
+      <div class="ac-body">
+        <strong>Intent:</strong> ${a.intent}<br>
+        <strong>Category:</strong> ${a.category}<br>
+        <strong>Sentiment:</strong> <span style="color:${sentColor};font-weight:600">${a.sentiment}</span><br>
+        <strong>AI Confidence:</strong> <span style="color:#A78BFF;font-weight:700">${a.confidence}%</span><br>
+        <strong>Resolution path:</strong> ${a.resolution}
+      </div>
+    </div>
+
+    <div class="ac-title" style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">💬 Suggested Actions</div>
+    ${a.suggests.map(s=>`
+      <div class="suggested-reply">
+        <div class="sr-text">${s}</div>
+        <button class="sr-use" onclick="useSuggestion('${s.replace(/'/g,"\\'")}')">Use this ↗</button>
+      </div>`).join('')}
+
+    <div style="margin-top:10px">
+      <button class="resolution-btn" onclick="resolveTicket('${t.id}')">✅ Mark as Resolved</button>
+      <button class="escalate-btn" onclick="escalateTicket('${t.id}')">🔴 Escalate to Human</button>
+    </div>`;
+}
+
+function useSuggestion(text){
+  const inp=document.getElementById('replyInp');
+  if(inp) inp.value=text;
+}
+
+async function sendReply(){
+  const inp=document.getElementById('replyInp');
+  const text=inp?.value?.trim();
+  if(!text||!activeTicket)return;
+  inp.value='';inp.style.height='auto';
+  activeTicket.thread.push({role:'ai',msg:text});
+  renderCenter();
+  const thread=document.getElementById('thread');
+  if(thread)thread.scrollTop=thread.scrollHeight;
+}
+
+function resolveTicket(id){
+  const t=tickets.find(x=>x.id===id);
+  if(t){t.status='resolved';document.getElementById('resolvedCount').textContent=tickets.filter(x=>x.status==='resolved').length;}
+  renderTickets();if(activeTicket?.id===id){renderCenter();renderAI();}
+}
+
+function escalateTicket(id){
+  const t=tickets.find(x=>x.id===id);
+  if(t){t.status='escalated';document.getElementById('escalated').textContent=tickets.filter(x=>x.status==='escalated').length;}
+  renderTickets();if(activeTicket?.id===id){renderCenter();renderAI();}
+}
+
+function addTicket(){
+  const subjects=['App crashes on mobile','Need invoice for tax purposes','How to add team members?','Slow loading on dashboard','API rate limit reached'];
+  const customers=['Alex Thompson','Nina Patel','Omar Hassan','Lisa Chen','Tom Baker'];
+  const i=Math.floor(Math.random()*5);
+  const t={id:'TKT-00'+(tickets.length+1),subject:subjects[i],customer:customers[i],email:customers[i].toLowerCase().replace(' ','.')+'@example.com',time:'just now',priority:['high','med','low'][Math.floor(Math.random()*3)],status:'open',category:'General',
+    thread:[{role:'customer',msg:subjects[i]+'. Please help!'}],
+    aiAnalysis:{intent:'Support Request',sentiment:'Neutral',confidence:82,category:'General Inquiry',resolution:'Pending AI analysis',suggests:['Acknowledge receipt','Ask for more details','Check knowledge base']}};
+  tickets.unshift(t);
+  document.getElementById('totalTickets').textContent=tickets.length;
+  renderTickets();
+}
+
+renderTickets();
+</script>
